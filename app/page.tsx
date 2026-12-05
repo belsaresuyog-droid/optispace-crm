@@ -243,7 +243,9 @@ function ProposalText({ title, text }: { title: string; text: string }) {
   });
   return <div className="proposal-text"><b>{title}</b><div className="proposal-text-body">{intro.map((line, index) => <p key={`intro-${index}`}>{line}</p>)}{points.length > 0 && <ul className="proposal-bullets">{points.map((point, index) => <li key={`point-${index}`}>{point}</li>)}</ul>}</div></div>;
 }
-function DocumentFooter({ page }: { page: string }) { return <footer className="doc-footer"><span>Solutions Optispace · Confidential proposal</span><b>{page} / 5</b></footer>; }
+function DocumentFooter({ page }: { page: string }) {
+  return <footer className="doc-footer"><span>Solutions Optispace · Confidential proposal</span><b>{page} / 5</b></footer>;
+}
 
 function InvoiceEditor({ lead, mode, setMode, close, openStage, toast, initial, saveRecord }: { lead: Lead; mode: "Proforma" | "Tax"; setMode: (mode: "Proforma" | "Tax") => void; close: () => void; openStage: (stage: "lead" | "visit" | "proposal") => void; toast: (message: string) => void; initial?:any; saveRecord?:(payload:any,mode:"Proforma"|"Tax")=>void }) {
   const [details, setDetails] = useState({ invoiceNo: initial?.invoiceNo||"2627OS006", invoiceDate: "21-07-2026", address: `${lead.city}, Maharashtra`, state: "Maharashtra", stateCode: "27", gstin: "", udyam: "", poNo: "Verbal", poDate: "", description: `Advance payment for Solutions Optispace ${lead.project} Project`, activity: "First visit and project commencement", basic: Math.round((lead.value || 0) * .75), paymentReceived: 0,...(initial?.details||{}) });
