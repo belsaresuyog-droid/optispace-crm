@@ -4,7 +4,7 @@ import { leads } from "../../../db/schema";
 import { env } from "cloudflare:workers";
 
 const areaToSqft: Record<string, number> = { SqFt: 1, SqM: 10.7639104167, Acre: 43560, Guntha: 1089 };
-const statusMap: Record<string, "LEAD_RECEIVED" | "ENGAGED" | "PROPOSAL_TO_SEND" | "PROPOSAL_SENT" | "CONVERTED" | "ON_HOLD" | "REJECTED" | "STOP"> = { "Lead Received":"LEAD_RECEIVED", "Engagement Initiated":"ENGAGED", "Proposal To Be Sent":"PROPOSAL_TO_SEND", "Proposal Sent":"PROPOSAL_SENT", "Converted":"CONVERTED", "On Hold":"ON_HOLD", "Rejected":"REJECTED", "STOP":"STOP" };
+const statusMap: Record<string, "LEAD_RECEIVED" | "ENGAGED" | "PROPOSAL_TO_SEND" | "PROPOSAL_SENT" | "CONVERTED" | "COMPLETED" | "ON_HOLD" | "REJECTED" | "STOP"> = { "Lead Received":"LEAD_RECEIVED", "Engagement Initiated":"ENGAGED", "Proposal To Be Sent":"PROPOSAL_TO_SEND", "Proposal Sent":"PROPOSAL_SENT", "Converted":"CONVERTED", "Completed":"COMPLETED", "On Hold":"ON_HOLD", "Rejected":"REJECTED", "STOP":"STOP" };
 const compact=(value:unknown)=>String(value??"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
 const phoneKey=(value:unknown)=>String(value??"").replace(/\D/g,"").slice(-10);
 let schemaReady=false;
